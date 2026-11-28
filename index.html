@@ -141,6 +141,39 @@
     .adresse a { font-size: clamp(17px, 5.4vw, 24px); }
     footer { flex-direction: column; gap: 4px; padding-bottom: 28px; }
   }
+
+  /* Fonctions */
+  .fonctions { border-top: 1px solid var(--encre); padding: 22px 0 64px; }
+  .ecran { border: 1px solid var(--encre); border-radius: 14px; overflow: hidden; background: #fff; }
+  .vedette { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: center; margin-top: 34px; padding-bottom: 44px; border-bottom: 1px solid var(--filet); }
+  .vedette + .vedette { margin-top: 44px; }
+  .vedette h3, .carte h3 { margin: 0; font: 600 27px/1.2 var(--serif); color: var(--encre); text-wrap: balance; }
+  .vedette p.t { margin-top: 12px; font-size: 18px; line-height: 1.45; }
+  .vedette .remarque { margin-top: 12px; }
+  .avant-apres { display: grid; grid-template-columns: 1fr 38px 1fr; align-items: center; gap: 10px; }
+  .papier { background: #fff; border: 1px solid var(--filet); box-shadow: 0 1px 0 var(--filet), 6px 8px 0 #ECE8DD; transform: rotate(-2deg); }
+  .fleche { color: var(--vert); }
+  .legende { margin-top: 8px; font-size: 13.5px; color: var(--gris); text-align: center; }
+  .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 36px; margin-top: 44px; }
+  .carte .ecran { width: 62%; margin-bottom: 18px; }
+  .carte h3 { font-size: 22px; }
+  .carte p { margin-top: 6px; font-size: 16px; line-height: 1.4; }
+  .engagement { margin-top: 48px; padding: 18px 0 0; border-top: 2px solid var(--encre); font: 600 21px/1.35 var(--serif); color: var(--encre); }
+  .aussi { margin-top: 10px; font-size: 15.5px; }
+  .aussi a { color: var(--vert); font-weight: 700; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .fonctions { padding: 18px 0 44px; }
+    .vedette { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; padding-bottom: 34px; }
+    .vedette + .vedette { margin-top: 34px; }
+    .vedette h3 { font-size: 24px; }
+    .vedette p.t { font-size: 17px; }
+    .avant-apres { grid-template-columns: 1fr 26px 1fr; gap: 6px; }
+    .grille { grid-template-columns: 1fr 1fr; gap: 34px 18px; margin-top: 34px; }
+    .carte .ecran { width: 100%; margin-bottom: 12px; }
+    .carte h3 { font-size: 18.5px; }
+    .carte p { font-size: 15px; }
+    .engagement { font-size: 18.5px; }
+  }
 </style>
 </head>
 <body>
@@ -164,12 +197,61 @@
         Télécharger pour Windows
       </a>
       <p class="fiche"><span class="tel">Fichier de <span id="taille-apk">145</span> Mo.</span><span class="pc">Fichier de <span id="taille-exe">17</span> Mo.</span> <span id="version">Version 2026.11.23 du 23 novembre 2026</span>. Gratuit.</p>
+      <p class="aussi pc">Aussi sur téléphone Android : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.apk">télécharger l'application</a></p>
+      <p class="aussi tel">Aussi sur ordinateur Windows : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.exe">télécharger le logiciel</a></p>
     </div>
     <div class="visuels">
       <img class="capture pc" src="capture-ordinateur.jpg" width="1600" height="950" alt="L'écran d'accueil d'OrdoProche sur ordinateur">
       <img class="mobile pc" src="capture-telephone.jpg" width="768" height="1664" alt="L'écran d'accueil d'OrdoProche sur téléphone">
       <img class="capture tel" src="capture-telephone.jpg" width="768" height="1664" alt="L'écran d'accueil d'OrdoProche sur téléphone">
     </div>
+  </section>
+
+
+  <section class="fonctions">
+    <p class="surtitre">Fonctions</p>
+    <h2>Ce que fait OrdoProche</h2>
+
+    <div class="vedette">
+      <div>
+        <h3>Photographiez une ordonnance, elle est retranscrite.</h3>
+        <p class="t">Une ordonnance papier ou d'un autre logiciel à renouveler : chaque ligne retranscrite s'affiche sous ce que montre la photo. Vous relisez, vous corrigez, puis vous validez ligne par ligne.</p>
+        <p class="remarque">Un PDF reçu d'un autre logiciel s'importe de la même façon.</p>
+      </div>
+      <div>
+        <div class="avant-apres">
+          <img class="papier" src="img/photo-papier.jpg" width="560" height="756" alt="Une ordonnance papier fictive">
+          <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
+          <img class="ecran" src="img/photo-ecran.jpg" width="600" height="1300" alt="La ligne retranscrite, à relire sous la photo">
+        </div>
+      </div>
+    </div>
+
+    <div class="vedette">
+      <div>
+        <h3>Un nouveau patient en une photo.</h3>
+        <p class="t">Photographiez sa fiche administrative : nom, date de naissance, adresse et téléphone sont retranscrits. Vous vérifiez chaque champ avant de créer la fiche.</p>
+        <p class="remarque">La photo n'est jamais enregistrée : elle est effacée dès que vous quittez l'écran.</p>
+      </div>
+      <div>
+        <div class="avant-apres">
+          <img class="papier" src="img/fiche-papier.jpg" width="560" height="728" alt="Une fiche administrative fictive">
+          <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
+          <img class="ecran" src="img/fiche-ecran.jpg" width="600" height="1300" alt="Les champs retranscrits, à vérifier">
+        </div>
+      </div>
+    </div>
+
+    <div class="grille">
+      <div class="carte"><img class="ecran" src="img/dictee.jpg" width="600" height="1300" alt="La dictée dans une ligne d’ordonnance" loading="lazy"><h3>Dictez au lieu de taper</h3><p>Un micro dans chaque case : médicament, posologie, courrier.</p></div>
+      <div class="carte"><img class="ecran" src="img/ordonnance.jpg" width="600" height="1300" alt="Une ordonnance de médicaments" loading="lazy"><h3>Tout sur la même ordonnance</h3><p>Médicaments, biologie, imagerie, paramédical. Bizone ALD, durée et non substituable par ligne.</p></div>
+      <div class="carte"><img class="ecran" src="img/transport.jpg" width="600" height="1300" alt="Le cerfa de transport rempli" loading="lazy"><h3>Le transport sur le cerfa officiel</h3><p>Prescription médicale de transport : les deux volets remplis, prêts à imprimer.</p></div>
+      <div class="carte"><img class="ecran" src="img/courrier.jpg" width="600" height="1300" alt="Un courrier à un confrère" loading="lazy"><h3>Le courrier au confrère</h3><p>Motif, antécédents, examen, question posée : dictés, mis en page, signés.</p></div>
+      <div class="carte"><img class="ecran" src="img/signee.jpg" width="600" height="1300" alt="L’ordonnance signée et ses options d’envoi" loading="lazy"><h3>Signer, imprimer, envoyer</h3><p>Votre signature apposée, puis impression sur une imprimante Wi-Fi, PDF, ou envoi direct sur le téléphone du patient.</p></div>
+      <div class="carte"><img class="ecran" src="img/synchro.jpg" width="600" height="1300" alt="La synchronisation avec le PC" loading="lazy"><h3>Le même dossier sur votre PC</h3><p>Téléphone et ordinateur se synchronisent directement entre eux, par le Wi-Fi, sans cloud.</p></div>
+    </div>
+
+    <p class="engagement">Fonctionne sans Internet, aucun serveur : patients et ordonnances ne quittent jamais l'appareil.</p>
   </section>
 
   <!-- Installation Android (téléphone) -->
