@@ -174,6 +174,60 @@
     .carte p { font-size: 15px; }
     .engagement { font-size: 18.5px; }
   }
+
+  .fonctions > .chapeau { max-width: 40em; }
+  .docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 30px; }
+  .doc { margin: 0; }
+  .doc a, .doc > div { display: block; background: #fff; border: 1px solid var(--filet); box-shadow: 0 1px 2px rgba(22,35,63,.08), 0 8px 22px rgba(22,35,63,.10); transition: transform .15s; }
+  .doc a:hover { transform: translateY(-3px); }
+  .doc figcaption { margin-top: 12px; font: 700 16px/1.3 var(--sans); color: var(--encre); }
+  .direct { margin-top: 56px; padding: 30px 0 44px; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+  .direct h3 { margin: 12px 0 0; font: 600 30px/1.2 var(--serif); color: var(--encre); text-wrap: balance; max-width: 22em; }
+  .direct p.t { margin-top: 12px; font-size: 18px; line-height: 1.45; max-width: 38em; }
+  .etapes-qr { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .etapes-qr .ecran { width: 72%; }
+  .etapes-qr p { margin-top: 14px; font-size: 16px; line-height: 1.4; display: flex; gap: 10px; }
+  .etapes-qr .n { font: 600 28px/1 var(--serif); color: var(--vert); flex: none; }
+  .vedette .surtitre { margin-bottom: 10px; }
+  .grille { grid-template-columns: repeat(4, 1fr) !important; gap: 40px 28px !important; }
+  .carte .ecran { width: 78% !important; }
+  @media (max-width: 760px) {
+    .docs { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+    .doc figcaption { font-size: 13px; margin-top: 8px; }
+    .direct { margin-top: 40px; padding: 24px 0 34px; }
+    .direct h3 { font-size: 24px; }
+    .direct p.t { font-size: 17px; }
+    .etapes-qr { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    .etapes-qr .ecran { width: 100%; border-radius: 10px; }
+    .etapes-qr p { font-size: 13.5px; flex-direction: column; gap: 4px; }
+    .etapes-qr .n { font-size: 22px; }
+    .grille { grid-template-columns: 1fr 1fr !important; gap: 34px 18px !important; }
+    .carte .ecran { width: 100% !important; }
+  }
+
+  /* PC : page resserrée, blocs côte à côte */
+  @media (min-width: 761px) {
+    .ouverture { padding: 40px 0 44px; }
+    .fonctions { padding-bottom: 44px; }
+    .docs { gap: 28px; margin-top: 24px; max-width: 860px; }
+    .direct { display: grid; grid-template-columns: 4fr 6fr; gap: 40px; align-items: center; margin-top: 40px; padding: 30px 0; }
+    .direct h3 { font-size: 26px; }
+    .direct p.t { font-size: 17px; }
+    .etapes-qr { margin-top: 0; gap: 22px; }
+    .etapes-qr .ecran { width: 100%; border-radius: 12px; }
+    .etapes-qr p { font-size: 14.5px; }
+    .etapes-qr .n { font-size: 24px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 34px 0; border-bottom: 1px solid var(--filet); }
+    .duo .vedette { display: block; margin: 0; padding: 0; border: 0; }
+    .duo .vedette + .vedette { margin: 0; }
+    .duo .vedette h3 { font-size: 24px; }
+    .duo .vedette p.t { font-size: 16.5px; }
+    .duo .avant-apres { max-width: 400px; margin-top: 22px; }
+    .grille { margin-top: 34px; }
+    .carte .ecran { width: 70% !important; }
+    .engagement { margin-top: 34px; }
+    .rubrique { padding-bottom: 44px; }
+  }
 </style>
 </head>
 <body>
@@ -209,45 +263,64 @@
 
 
   <section class="fonctions">
-    <p class="surtitre">Fonctions</p>
-    <h2>Ce que fait OrdoProche</h2>
+    <p class="surtitre">Le résultat</p>
+    <h2>Des documents nets, à votre en-tête, signés.</h2>
+    <p class="chapeau">Codes-barres RPPS et Assurance maladie, bizone ALD, cerfa officiel : prêts à imprimer ou à envoyer. Touchez un document pour ouvrir le vrai PDF.</p>
+    <div class="docs">
+      <figure class="doc"><a href="exemples/ordonnance-bizone-ald.pdf"><img src="img/doc-bizone.jpg" width="760" height="1074" alt="Ordonnance bizone ALD, patiente fictive" loading="lazy"></a><figcaption>Ordonnance bizone ALD</figcaption></figure>
+      <figure class="doc"><a href="exemples/courrier-confrere.pdf"><img src="img/doc-courrier.jpg" width="760" height="1074" alt="Courrier à un cardiologue, patient fictif" loading="lazy"></a><figcaption>Courrier à un confrère</figcaption></figure>
+      <figure class="doc"><div><img src="img/doc-transport.jpg" width="760" height="1074" alt="Prescription médicale de transport remplie, patient fictif" loading="lazy"></div><figcaption>Transport, cerfa 11574*07</figcaption></figure>
+    </div>
+    <p class="remarque">Quatre mises en page au choix. Patients et médecin fictifs.</p>
 
+    <div class="direct">
+      <div class="direct-texte">
+      <p class="surtitre">Envoyer en direct</p>
+      <h3>L'ordonnance passe de votre téléphone au sien, par QR code.</h3>
+      <p class="t">Ni mail, ni numéro à donner. Votre téléphone crée un petit Wi-Fi local : le patient scanne deux QR codes et enregistre le PDF sur son téléphone, Android ou iPhone.</p>
+      </div>
+      <ol class="etapes-qr">
+        <li><img class="ecran" src="img/qr-wifi.jpg" width="600" height="1299" alt="QR code du Wi-Fi local" loading="lazy"><p><span class="n">1</span>Il scanne le premier code : son téléphone rejoint le Wi-Fi.</p></li>
+        <li><img class="ecran" src="img/qr-page.jpg" width="600" height="1299" alt="QR code de la page" loading="lazy"><p><span class="n">2</span>Il scanne le second : la page de l’ordonnance s’ouvre.</p></li>
+        <li><img class="ecran" src="img/qr-patient.jpg" width="600" height="1299" alt="La page vue par le patient" loading="lazy"><p><span class="n">3</span>Il enregistre le PDF. Le Wi-Fi se coupe tout seul.</p></li>
+      </ol>
+    </div>
+
+    <div class="duo">
     <div class="vedette">
       <div>
+        <p class="surtitre">Lire une photo</p>
         <h3>Photographiez une ordonnance, elle est retranscrite.</h3>
         <p class="t">Une ordonnance papier ou d'un autre logiciel à renouveler : chaque ligne retranscrite s'affiche sous ce que montre la photo. Vous relisez, vous corrigez, puis vous validez ligne par ligne.</p>
         <p class="remarque">Un PDF reçu d'un autre logiciel s'importe de la même façon.</p>
       </div>
-      <div>
-        <div class="avant-apres">
-          <img class="papier" src="img/photo-papier.jpg" width="560" height="756" alt="Une ordonnance papier fictive">
-          <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
-          <img class="ecran" src="img/photo-ecran.jpg" width="600" height="1300" alt="La ligne retranscrite, à relire sous la photo">
-        </div>
+      <div class="avant-apres">
+        <img class="papier" src="img/photo-papier.jpg" width="560" height="756" alt="Une ordonnance papier fictive">
+        <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
+        <img class="ecran" src="img/photo-ecran.jpg" width="600" height="1300" alt="La ligne retranscrite, à relire sous la photo">
       </div>
     </div>
 
     <div class="vedette">
       <div>
+        <p class="surtitre">Nouveau patient</p>
         <h3>Un nouveau patient en une photo.</h3>
         <p class="t">Photographiez sa fiche administrative : nom, date de naissance, adresse et téléphone sont retranscrits. Vous vérifiez chaque champ avant de créer la fiche.</p>
         <p class="remarque">La photo n'est jamais enregistrée : elle est effacée dès que vous quittez l'écran.</p>
       </div>
-      <div>
-        <div class="avant-apres">
-          <img class="papier" src="img/fiche-papier.jpg" width="560" height="728" alt="Une fiche administrative fictive">
-          <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
-          <img class="ecran" src="img/fiche-ecran.jpg" width="600" height="1300" alt="Les champs retranscrits, à vérifier">
-        </div>
+      <div class="avant-apres">
+        <img class="papier" src="img/fiche-papier.jpg" width="560" height="728" alt="Une fiche administrative fictive">
+        <svg class="fleche" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h30M25 4l8 8-8 8"/></svg>
+        <img class="ecran" src="img/fiche-ecran.jpg" width="600" height="1300" alt="Les champs retranscrits, à vérifier">
       </div>
     </div>
 
+    </div>
+
     <div class="grille">
-      <div class="carte"><img class="ecran" src="img/dictee.jpg" width="600" height="1300" alt="La dictée dans une ligne d’ordonnance" loading="lazy"><h3>Dictez au lieu de taper</h3><p>Un micro dans chaque case : médicament, posologie, courrier.</p></div>
-      <div class="carte"><img class="ecran" src="img/ordonnance.jpg" width="600" height="1300" alt="Une ordonnance de médicaments" loading="lazy"><h3>Tout sur la même ordonnance</h3><p>Médicaments, biologie, imagerie, paramédical. Bizone ALD, durée et non substituable par ligne.</p></div>
-      <div class="carte"><img class="ecran" src="img/transport.jpg" width="600" height="1300" alt="Le cerfa de transport rempli" loading="lazy"><h3>Le transport sur le cerfa officiel</h3><p>Prescription médicale de transport : les deux volets remplis, prêts à imprimer.</p></div>
-      <div class="carte"><img class="ecran" src="img/courrier.jpg" width="600" height="1300" alt="Un courrier à un confrère" loading="lazy"><h3>Le courrier au confrère</h3><p>Motif, antécédents, examen, question posée : dictés, mis en page, signés.</p></div>
-      <div class="carte"><img class="ecran" src="img/signee.jpg" width="600" height="1300" alt="L’ordonnance signée et ses options d’envoi" loading="lazy"><h3>Signer, imprimer, envoyer</h3><p>Votre signature apposée, puis impression sur une imprimante Wi-Fi, PDF, ou envoi direct sur le téléphone du patient.</p></div>
+      <div class="carte"><img class="ecran" src="img/dictee.jpg" width="600" height="1300" alt="La dictée dans une ligne d’ordonnance" loading="lazy"><h3>Dictez, ou tapez «&nbsp;1-0-1&nbsp;»</h3><p>Un micro dans chaque case. En saisie rapide, «&nbsp;1-0-1&nbsp;» devient «&nbsp;1 comprimé matin et soir&nbsp;».</p></div>
+      <div class="carte"><img class="ecran" src="img/ordonnance.jpg" width="600" height="1300" alt="Une ordonnance en cours de saisie" loading="lazy"><h3>Si besoin, avec le motif</h3><p>«&nbsp;1/6&nbsp;» : toutes les 6 heures ; douleur, fièvre… à cocher. Biologie, imagerie, paramédical dans les onglets voisins.</p></div>
+      <div class="carte"><img class="ecran" src="img/signee.jpg" width="600" height="1300" alt="L’ordonnance signée et ses options d’envoi" loading="lazy"><h3>Signer et imprimer</h3><p>Signature apposée, puis impression directe sur une imprimante Wi-Fi, ou PDF à partager.</p></div>
       <div class="carte"><img class="ecran" src="img/synchro.jpg" width="600" height="1300" alt="La synchronisation avec le PC" loading="lazy"><h3>Le même dossier sur votre PC</h3><p>Téléphone et ordinateur se synchronisent directement entre eux, par le Wi-Fi, sans cloud.</p></div>
     </div>
 
