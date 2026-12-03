@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /pdf-exemples/
+
+Sitemap: https://ordoproche.fr/sitemap.xml
