@@ -62,6 +62,12 @@
   }
   .bouton:hover { background: #096246; }
   .bouton svg { width: 18px; height: 18px; flex: none; }
+  .badge-play { display: inline-block; margin-top: 28px; line-height: 0; }
+  .badge-play img { height: 62px; width: auto; }
+  .fiche a { color: inherit; text-underline-offset: 3px; }
+  .aussi-play { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  .aussi-play .badge-play { margin-top: 0; }
+  .aussi-play .badge-play img { height: 46px; }
   .fiche { margin-top: 12px; font-size: 14.5px; color: var(--gris); }
   .capture { border: 1px solid var(--encre); border-radius: 6px; overflow: hidden; background: #fff; }
 
@@ -126,6 +132,8 @@
     .ouverture { grid-template-columns: 1fr; gap: 32px; padding: 32px 0 44px; }
     h1 { font-size: 34px; }
     .chapeau { font-size: 17.5px; }
+    .badge-play { display: block; text-align: center; }
+    .badge-play img { height: 68px; display: inline-block; }
     .bouton { display: flex; justify-content: center; font-size: 17.5px; padding: 15px 12px; }
     .capture { width: 58%; margin: 0 auto; border-radius: 14px; }
     .visuels { padding: 0; }
@@ -242,16 +250,13 @@
     <div>
       <h1>L'ordonnance en poche, pour vos proches et vos visites à domicile.</h1>
       <p class="chapeau">Vos ordonnances rédigées et signées en quelques instants. Tout reste sur votre appareil : l'application fonctionne sans connexion.</p>
-      <a class="bouton tel" href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
-        Télécharger pour Android
-      </a>
+      <a class="badge-play tel" href="https://play.google.com/store/apps/details?id=fr.ordonnances.ordonnances"><img src="img/google-play-badge.png" width="981" height="289" alt="Disponible sur Google Play"></a>
       <a class="bouton pc" href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
         Télécharger pour Windows
       </a>
-      <p class="fiche"><span class="tel">Fichier de <span id="taille-apk">145</span> Mo.</span><span class="pc">Fichier de <span id="taille-exe">17</span> Mo.</span> <span id="version">Version 2026.11.23 du 23 novembre 2026</span>. Gratuit.</p>
-      <p class="aussi pc">Aussi sur téléphone Android : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.apk">télécharger l'application</a></p>
+      <p class="fiche"><span class="tel">Sans Google Play : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.apk">télécharger le fichier</a> (<span id="taille-apk">145</span> Mo).</span><span class="pc">Fichier de <span id="taille-exe">17</span> Mo.</span> <span id="version">Version 2026.11.23 du 23 novembre 2026</span>. Gratuit.</p>
+      <p class="aussi pc aussi-play"><span>Aussi sur téléphone Android :</span> <a class="badge-play" href="https://play.google.com/store/apps/details?id=fr.ordonnances.ordonnances"><img src="img/google-play-badge.png" width="981" height="289" alt="Disponible sur Google Play"></a></p>
       <p class="aussi tel">Aussi sur ordinateur Windows : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.exe">télécharger le logiciel</a></p>
     </div>
     <div class="visuels">
@@ -329,8 +334,8 @@
 
   <!-- Installation Android (téléphone) -->
   <section class="rubrique tel">
-    <p class="surtitre">Installation</p>
-    <h2>Quatre étapes sur votre téléphone</h2>
+    <p class="surtitre">Sans Google Play</p>
+    <h2>Installer le fichier en quatre étapes</h2>
     <ol class="etapes">
       <li>
         <span class="num">1</span>
@@ -369,7 +374,7 @@
         </div>
       </li>
     </ol>
-    <p class="remarque">Ces avertissements sont normaux : l'application n'est pas sur le Play Store.</p>
+    <p class="remarque">Ces avertissements sont normaux quand on installe un fichier hors du Play Store. Depuis Google Play, il n'y en a aucun.</p>
   </section>
 
   <!-- Installation Windows (ordinateur) -->
