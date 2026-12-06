@@ -237,6 +237,37 @@
     .engagement { margin-top: 34px; }
     .rubrique { padding-bottom: 44px; }
   }
+
+  /* Dons */
+  .coeur { width: 1em; height: 1em; color: #C2185B; vertical-align: -0.12em; flex: none; }
+  .don-entete { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid #C2185B; border-radius: 4px; color: #C2185B; font: 700 16px/1 var(--sans); text-decoration: none; white-space: nowrap; }
+  .don-entete:hover { background: #C2185B; color: #fff; }
+  .don-entete:hover .coeur { color: #fff; }
+  .bandeau-don { background: var(--encre); color: #fff; text-align: center; padding: 11px 20px; font-size: 16px; }
+  .bandeau-don a { color: #fff; font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+  .bandeau-don .coeur { color: #FF7BAC; }
+  .garantie { margin-top: 22px; padding: 4px 0 4px 16px; border-left: 4px solid #C2185B; max-width: 30em; font-size: 16.5px; color: var(--texte); }
+  .garantie a { color: #C2185B; font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+  .soutien { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; margin-top: 12px; align-items: start; }
+  .soutien h2 { margin-top: 0; }
+  .soutien .chapeau { font-size: 18px; margin-top: 16px; }
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; max-width: 420px; }
+  .option { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px; border-radius: 4px; background: #C2185B; color: #fff; text-decoration: none; border: 2px solid #C2185B; }
+  .option + .option { background: #fff; color: #C2185B; }
+  .option:hover { filter: brightness(.92); }
+  .option .prix { font: 600 32px/1 var(--serif); }
+  .option .quand { font: 700 15px/1.2 var(--sans); }
+  .soutien .fiche { margin-top: 10px; }
+  .frais-titre { font: 700 13px/1 var(--sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--gris); margin: 6px 0 14px; }
+  .frais { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+  .frais li { padding: 12px 0; border-bottom: 1px solid var(--filet); font-size: 17px; color: var(--encre); }
+  @media (max-width: 760px) {
+    .don-entete { padding: 8px 12px; font-size: 15px; }
+    .soutien { grid-template-columns: 1fr; gap: 30px; }
+    .choix { max-width: none; }
+    .frais li { font-size: 16px; }
+    .bandeau-don { font-size: 15px; padding: 10px 14px; }
+  }
 </style>
 </head>
 <body>
@@ -244,7 +275,8 @@
 
   <header class="entete">
     <div class="marque"><img src="logo.svg" alt=""><span>OrdoP<i>r</i>oche</span></div>
-    <p class="pc">Application d'ordonnances pour médecins</p>
+    <p class="pc" style="margin-left:auto">Application d'ordonnances pour médecins</p>
+    <a class="don-entete" href="#soutenir"><svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg> Faire un don</a>
   </header>
 
   <section class="ouverture">
@@ -257,6 +289,7 @@
         Télécharger pour Windows
       </a>
       <p class="fiche"><span class="pc">Fichier de <span id="taille-exe">17</span> Mo. <span id="version">Version 2026.11.23 du 23 novembre 2026</span>. </span>Gratuit, réservé aux médecins.</p>
+      <p class="garantie">OrdoProche est gratuit et souhaite le rester. <a href="#soutenir"><svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg> Soutenir par un don</a></p>
       <p class="aussi pc aussi-play"><span>Aussi sur téléphone Android :</span> <a class="badge-play" href="https://play.google.com/store/apps/details?id=fr.ordonnances.ordonnances"><img src="img/google-play-badge.png" width="981" height="289" alt="Disponible sur Google Play"></a></p>
       <p class="aussi tel">Aussi sur ordinateur Windows : <a href="https://github.com/Ordoproche/ordoproche.github.io/releases/latest/download/ordoproche-latest.exe">télécharger le logiciel</a></p>
     </div>
@@ -267,6 +300,31 @@
     </div>
   </section>
 
+
+  <section class="rubrique" id="soutenir">
+    <p class="surtitre">Soutenir OrdoProche</p>
+    <div class="soutien">
+      <div>
+        <h2>OrdoProche est gratuit et souhaite le rester.</h2>
+        <p class="chapeau">Chaque code d'activation offre 6&nbsp;mois gratuits, c'est garanti. Pour la suite, ni abonnement ni publicité : si vos dons couvrent ce que coûte l'application, elle restera gratuite pour tous les confrères. Elle est faite par un médecin généraliste, sur son temps libre.</p>
+        <div class="choix">
+          <a class="option" href="https://ko-fi.com/ordoproche"><span class="prix">10 €</span><span class="quand">une fois</span></a>
+          <a class="option" href="https://ko-fi.com/ordoproche"><span class="prix">2 €</span><span class="quand">par mois</span></a>
+        </div>
+        <p class="fiche">Ou le montant de votre choix, sur la page <a href="https://ko-fi.com/ordoproche">ko-fi.com/ordoproche</a>. Paiement sécurisé par Ko-fi.</p>
+      </div>
+      <div>
+        <p class="frais-titre">Ce que paient vos dons</p>
+        <ul class="frais">
+          <li>Compte de publication Google Play</li>
+          <li>Compilation de chaque nouvelle version</li>
+          <li>Outils de développement</li>
+          <li>Nom de domaine et adresse de contact</li>
+        </ul>
+        <p class="remarque">Un don ne donne accès à aucune fonction supplémentaire et n'ouvre pas droit à réduction d'impôt. Les dons des laboratoires et entreprises de santé ne sont pas acceptés.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="fonctions">
     <p class="surtitre">Le résultat</p>
@@ -391,6 +449,7 @@
 
   <footer>
     <span>OrdoProche fonctionne hors ligne : vos ordonnances restent sur votre appareil.</span>
+    <span><a href="https://ko-fi.com/ordoproche"><svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg> Soutenir par un don</a></span>
     <span>Remarques et problèmes : <a href="mailto:contact@ordoproche.fr">contact@ordoproche.fr</a></span>
     <span>Application fournie gratuitement, sans garantie. <a href="confidentialite.html">Confidentialité</a></span>
   </footer>
