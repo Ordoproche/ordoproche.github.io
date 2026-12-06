@@ -73,7 +73,7 @@
   </header>
 
   <h1>Politique de confidentialité</h1>
-  <p class="date">Version du 28 novembre 2026. Elle vaut pour l'application OrdoProche sur Android et sur Windows, et pour ce site.</p>
+  <p class="date">Version du 6 décembre 2026. Elle vaut pour l'application OrdoProche sur Android et sur Windows, et pour ce site.</p>
 
   <p class="resume"><b>OrdoProche n'envoie vos données à personne.</b> Il n'y a ni compte à créer, ni serveur, ni publicité, ni mesure d'audience. Ce que vous saisissez reste dans votre appareil, dans une base chiffrée.</p>
 
@@ -98,9 +98,10 @@
   <section>
     <p class="surtitre">Le réseau</p>
     <h2>Quand l'application se connecte</h2>
-    <p>L'application fonctionne sans connexion. Elle n'utilise le réseau que dans deux cas, toujours à votre demande.</p>
+    <p>L'application fonctionne sans connexion. Elle n'utilise le réseau que dans trois cas, toujours à votre demande.</p>
     <ul>
       <li><b>Mettre à jour la liste des médicaments.</b> Elle télécharge les fichiers publics de la base de données publique des médicaments (medicaments.gouv.fr). Rien n'est envoyé, hormis la demande de téléchargement elle-même.</li>
+      <li><b>Installer la dictée de l'application.</b> Elle télécharge une seule fois le modèle de reconnaissance vocale (0,7 Go) depuis Hugging Face (huggingface.co), le site qui l'héberge. Rien n'est envoyé, hormis la demande de téléchargement elle-même : Hugging Face reçoit, comme tout hébergeur, l'adresse IP de l'appareil. Ensuite, cette dictée fonctionne sans connexion.</li>
       <li><b>Envoyer en direct, envoyer vers l'ordinateur et synchroniser.</b> Le document passe par un Wi-Fi local, d'un appareil à l'autre, sans passer par Internet. Préférez le Wi-Fi ouvert par le téléphone à un Wi-Fi partagé.</li>
     </ul>
     <p>Certains boutons ouvrent un site public dans votre navigateur, par exemple l'Annuaire Santé. Vous quittez alors l'application.</p>
@@ -111,7 +112,8 @@
     <h2>Ce qui passe par votre appareil</h2>
     <ul>
       <li><b>Partager ou imprimer.</b> Le document est remis à l'application que vous choisissez (messagerie, imprimante). C'est elle qui l'achemine, selon ses propres règles.</li>
-      <li><b>Dicter.</b> Sur Android 12 et suivants, la dictée utilise le moteur vocal installé dans le téléphone : la voix ne quitte pas l'appareil. Sur un téléphone plus ancien, la dictée est celle du téléphone (Google ou Samsung) et la voix peut lui être envoyée si le français hors ligne n'est pas installé. Sur ordinateur, l'application n'écoute pas le micro. Si vous utilisez la dictée de Windows, c'est Windows qui traite votre voix, selon les règles de Microsoft. Ne dictez pas le nom d'un patient.</li>
+      <li><b>Dicter avec la dictée de l'application.</b> Elle s'installe une fois, à votre demande, quand l'appareil le permet (téléphone Android d'au moins 6 Go de mémoire vive, ordinateur Windows). Elle sert aux courriers et aux ordonnances en texte libre. L'application écoute alors elle-même le micro, seulement pendant que la fenêtre de dictée est ouverte. Votre voix est transformée en texte dans l'appareil, par un modèle d'intelligence artificielle (Parakeet, de Nvidia) qui fonctionne sans connexion. Le son n'est ni enregistré ni envoyé. Les mots que vous ajoutez à la dictée («&nbsp;Mes mots&nbsp;») sont gardés dans l'appareil. Le moteur de dictée les lit dans un fichier qui n'est pas chiffré : n'y mettez pas le nom d'un patient.</li>
+      <li><b>Dicter avec la dictée du téléphone ou de Windows.</b> Elle sert à dicter un médicament ou une posologie, et partout tant que la dictée de l'application n'est pas installée. Sur Android 12 et suivants, elle utilise le moteur vocal installé dans le téléphone : la voix ne quitte pas l'appareil. Sur un téléphone plus ancien, la dictée est celle du téléphone (Google ou Samsung) et la voix peut lui être envoyée si le français hors ligne n'est pas installé. Sur ordinateur, si vous utilisez la dictée de Windows, c'est Windows qui traite votre voix, selon les règles de Microsoft. Avec ces dictées, ne dictez pas le nom d'un patient.</li>
       <li><b>Lire une photo, un PDF ou un QR code.</b> Sur téléphone, la lecture se fait dans l'appareil, avec un composant de Google (ML Kit). Ce composant peut transmettre à Google des mesures techniques : modèle et version du téléphone, version de l'application, un identifiant d'installation, durées de traitement et codes d'erreur. Jamais l'image ni le texte lu. Sur ordinateur, la lecture d'une image se fait dans l'ordinateur, avec le moteur de Windows.</li>
     </ul>
   </section>
