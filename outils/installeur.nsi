@@ -36,14 +36,20 @@ VIAddVersionKey /LANG=1036 "LegalCopyright" "OrdoProche"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "French"
 
-; Tant qu'OrdoProche.exe tourne : fenêtre Réessayer / Annuler. Ne ferme
-; jamais l'application soi-même (une ordonnance peut être en cours).
-; Si tasklist manque, on laisse passer.
+; Tant qu'OrdoProche.exe de ce dossier tourne (Windows refuse alors de
+; l'ouvrir en écriture) : fenêtre Réessayer / Annuler. Ne regarde que le
+; fichier que l'installeur va remplacer, et ne ferme jamais l'application
+; soi-même (une ordonnance peut être en cours). Première installation :
+; le fichier n'existe pas, rien à vérifier.
 Function VerifierFerme
   boucle:
-    nsExec::Exec '"$SYSDIR\cmd.exe" /c tasklist /NH /FI "IMAGENAME eq OrdoProche.exe" | "$SYSDIR\find.exe" /I "OrdoProche.exe"'
-    Pop $0
-    StrCmp $0 "0" 0 ferme
+    IfFileExists "$INSTDIR\OrdoProche.exe" 0 ferme
+    ClearErrors
+    FileOpen $0 "$INSTDIR\OrdoProche.exe" a
+    IfErrors ouvert
+    FileClose $0
+    Goto ferme
+  ouvert:
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "OrdoProche est ouvert sur cet ordinateur.$\r$\n$\r$\nFermez-le avant d'installer la mise à jour (enregistrez d'abord le document en cours), puis cliquez sur Réessayer." IDRETRY boucle
     Quit
   ferme:
