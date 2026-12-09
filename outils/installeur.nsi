@@ -26,12 +26,32 @@ VIAddVersionKey /LANG=1036 "LegalCopyright" "OrdoProche"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\OrdoProche.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Ouvrir OrdoProche"
 
+; Avant d'installer, OrdoProche doit être fermé : remplacer ses fichiers
+; pendant qu'il tourne le fait planter (maquette validée par Jean le 09/12/2026).
+!define MUI_PAGE_CUSTOMFUNCTION_LEAVE VerifierFerme
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "French"
+
+; Tant qu'OrdoProche.exe tourne : fenêtre Réessayer / Annuler. Ne ferme
+; jamais l'application soi-même (une ordonnance peut être en cours).
+; Si tasklist manque, on laisse passer.
+Function VerifierFerme
+  boucle:
+    nsExec::Exec '"$SYSDIR\cmd.exe" /c tasklist /NH /FI "IMAGENAME eq OrdoProche.exe" | "$SYSDIR\find.exe" /I "OrdoProche.exe"'
+    Pop $0
+    StrCmp $0 "0" 0 ferme
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "OrdoProche est ouvert sur cet ordinateur.$\r$\n$\r$\nFermez-le avant d'installer la mise à jour (enregistrez d'abord le document en cours), puis cliquez sur Réessayer." IDRETRY boucle
+    Quit
+  ferme:
+FunctionEnd
+
+Function .onInit
+  Call VerifierFerme
+FunctionEnd
 
 Section "OrdoProche"
   SetOutPath "$INSTDIR"
